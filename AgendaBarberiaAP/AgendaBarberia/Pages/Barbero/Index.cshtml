@@ -1,0 +1,58 @@
+@page
+@model BarberoIndexModel
+@{
+    ViewData["Title"] = "Agenda del Barbero";
+}
+<h1>Agenda del Barbero</h1>
+
+@if (!Model.Authorized)
+{
+    <form method="get">
+        <label>Contraseña del barbero</label>
+        <input type="password" name="pass" />
+        <button class="btn primary" type="submit">Entrar</button>
+        <p><small class="muted">Pista: valor en <code>appsettings.json</code>.</small></p>
+    </form>
+}
+else
+{
+    <form method="get">
+        <input type="hidden" name="pass" value="@Model.Pass" />
+        <label>Fecha</label>
+        <input type="date" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" />
+        <button class="btn" type="submit">Ver</button>
+    </form>
+
+    <table class="table">
+        <thead><tr><th>Hora</th><th>Cliente</th><th>Servicios</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead>
+        <tbody>
+        @foreach (var ap in Model.Appointments)
+        {
+            <tr>
+                <td>@ap.Start.ToString("HH:mm")</td>
+                <td>@Model.ClientName(ap.ClientId)</td>
+                <td>
+                    @foreach (var s in Model.ServicesFor(ap))
+                    {
+                        <div>@s.Name</div>
+                    }
+                </td>
+                <td>@Model.FormatDOP(Model.TotalFor(ap))</td>
+                <td>@ap.Status</td>
+                <td>
+                    <form method="post" style="display:inline">
+                        <input type="hidden" name="pass" value="@Model.Pass" />
+                        <input type="hidden" name="id" value="@ap.Id" />
+                        <button class="btn" name="action" value="complete">Completar</button>
+                    </form>
+                    <form method="post" style="display:inline">
+                        <input type="hidden" name="pass" value="@Model.Pass" />
+                        <input type="hidden" name="id" value="@ap.Id" />
+                        <button class="btn" name="action" value="cancel">Cancelar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

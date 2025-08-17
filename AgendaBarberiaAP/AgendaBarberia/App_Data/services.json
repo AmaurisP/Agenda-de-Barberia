@@ -1,0 +1,50 @@
+[
+  {
+    "Id": "15535dd7-2660-44eb-97d6-c8640b267ccb",
+    "Name": "Corte cl\u00E1sico",
+    "Price": 250,
+    "Active": true
+  },
+  {
+    "Id": "afcb3f6e-bb60-4d67-997c-8ba606ce73af",
+    "Name": "Corte \u002B Barba",
+    "Price": 400,
+    "Active": true
+  },
+  {
+    "Id": "353c4696-ce48-4a03-a284-18ff1500f181",
+    "Name": "Fade (degradado)",
+    "Price": 300,
+    "Active": true
+  },
+  {
+    "Id": "3566ebf3-90b6-4fee-ba48-88a38ac8f525",
+    "Name": "Barba (perfilado)",
+    "Price": 200,
+    "Active": true
+  },
+  {
+    "Id": "e7eb3bf8-f22a-4214-a3da-dc5aa379d2fd",
+    "Name": "Cejas",
+    "Price": 100,
+    "Active": true
+  },
+  {
+    "Id": "731691fc-9ab7-4179-8fb2-c513d531e79a",
+    "Name": "Tinte/Color",
+    "Price": 600,
+    "Active": true
+  },
+  {
+    "Id": "73d29f8e-fc8b-4c3c-8ef6-d189f2b6c02b",
+    "Name": "Dise\u00F1o (l\u00EDneas/figuras)",
+    "Price": 150,
+    "Active": true
+  },
+  {
+    "Id": "634f9393-447a-46aa-8476-f11bfd730663",
+    "Name": "Ni\u00F1os (hasta 12 a\u00F1os)",
+    "Price": 200,
+    "Active": true
+  }
+]

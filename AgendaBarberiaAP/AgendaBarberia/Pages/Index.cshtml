@@ -1,0 +1,17 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+<div class="grid grid-2">
+    <div class="card">
+        <h2>Reservar cita</h2>
+        <p>Consulta disponibilidad por barbero, selecciona servicios y recibe confirmación.</p>
+        <a class="btn primary" asp-page="/Reservar">Reservar ahora</a>
+    </div>
+    <div class="card">
+        <h2>Servicios</h2>
+        <p>Conoce los servicios y precios en pesos dominicanos (DOP).</p>
+        <a class="btn" asp-page="/Servicios">Ver servicios</a>
+    </div>
+</div>

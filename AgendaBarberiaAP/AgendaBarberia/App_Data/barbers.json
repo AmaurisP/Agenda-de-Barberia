@@ -1,0 +1,17 @@
+[
+  {
+    "Id": "b255f539-6370-40a4-91fd-f273e5dbe767",
+    "Name": "Carlos",
+    "Active": true
+  },
+  {
+    "Id": "b5526678-707c-434e-9e63-4cc34dbc368f",
+    "Name": "Luis",
+    "Active": true
+  },
+  {
+    "Id": "a4712f7a-d239-466e-979c-3a4ea1a012b3",
+    "Name": "Miguel",
+    "Active": true
+  }
+]

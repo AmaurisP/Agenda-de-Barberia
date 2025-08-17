@@ -1,0 +1,51 @@
+@page
+@model ReservarModel
+@{
+    ViewData["Title"] = "Reservar";
+}
+<h1>Reservar cita</h1>
+
+<form method="post">
+    <div class="grid grid-2">
+        <div class="card">
+            <h3>1) Selecciona barbero y fecha</h3>
+            <label>Barbero</label>
+            <select asp-for="Input.BarberId" asp-items="Model.BarberOptions"></select>
+
+            <label>Fecha</label>
+            <input asp-for="Input.Date" type="date" />
+
+            <label>Hora disponible</label>
+            <select asp-for="Input.Time">
+                @foreach (var slot in Model.Slots)
+                {
+                    <option value="@slot.ToString("HH:mm")">@slot.ToString("HH:mm")</option>
+                }
+            </select>
+        </div>
+        <div class="card">
+            <h3>2) Datos y servicios</h3>
+            <label>Nombre completo</label>
+            <input asp-for="Input.FullName" />
+
+            <label>Teléfono</label>
+            <input asp-for="Input.Phone" />
+
+            <label>Correo (opcional)</label>
+            <input asp-for="Input.Email" />
+
+            <label>Servicios</label>
+            @foreach (var s in Model.Services)
+            {
+                <div>
+                    <input type="checkbox" name="SelectedServices" value="@s.Id" />
+                    @s.Name - <small>@Model.FormatDOP(s.Price)</small>
+                </div>
+            }
+            <div style="margin-top:10px">
+                <button class="btn primary" type="submit">Reservar</button>
+            </div>
+        </div>
+    </div>
+</form>
+<p><small class="muted">* Verás la confirmación con tu código inmediatamente.</small></p>

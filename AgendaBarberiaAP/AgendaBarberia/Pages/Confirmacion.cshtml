@@ -1,0 +1,21 @@
+@page "{id:guid}"
+@model ConfirmacionModel
+@{
+    ViewData["Title"] = "Confirmación";
+}
+<h1>¡Reserva confirmada!</h1>
+<div class="card">
+    <p><strong>Código de confirmación:</strong> @Model.Appointment?.ConfirmationCode</p>
+    <p><strong>Cliente:</strong> @Model.Client?.FullName (@Model.Client?.Phone)</p>
+    <p><strong>Barbero:</strong> @Model.Barber?.Name</p>
+    <p><strong>Fecha y hora:</strong> @Model.Appointment?.Start.ToString("dd/MM/yyyy HH:mm")</p>
+    <p><strong>Servicios:</strong></p>
+    <ul>
+    @foreach (var s in Model.Services)
+    {
+        <li>@s.Name - @Model.FormatDOP(s.Price)</li>
+    }
+    </ul>
+    <p><strong>Total:</strong> <span class="badge">@Model.FormatDOP(Model.Total)</span></p>
+</div>
+<a class="btn" asp-page="/Index">Volver al inicio</a>
